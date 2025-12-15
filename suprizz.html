@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zeynep 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;padding:0;box-sizing:border-box;
+  font-family:'Playfair Display',serif;
+}
+body{
+  height:100vh;
+  background:linear-gradient(135deg,#1c1c2b,#3a1c3d,#5a2a55);
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+.screen{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:25px;
+}
+.hidden{display:none}
+
+h1{font-size:2.1rem;margin-bottom:15px}
+p{font-size:1.1rem;line-height:1.6;margin-bottom:25px}
+
+button{
+  padding:14px 36px;
+  font-size:17px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+}
+.green{background:#2ecc71;color:white}
+.red{
+  background:#e74c3c;
+  color:white;
+  position:absolute;
+}
+
+.heart{
+  position:absolute;
+  font-size:22px;
+  animation:float 6s linear infinite;
+}
+@keyframes float{
+  from{top:110%;opacity:0}
+  to{top:-10%;opacity:1}
+}
+
+.confetti{
+  position:absolute;
+  width:8px;height:8px;
+  background:white;
+  animation:fall 3s linear infinite;
+}
+@keyframes fall{
+  from{top:-10px}
+  to{top:110%}
+}
+
+.black{
+  background:black;
+}
+
+.fade{
+  opacity:0;
+  animation:fadeIn 2s forwards;
+}
+@keyframes fadeIn{
+  to{opacity:1}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" src="music.mp3"></audio>
+
+<!-- MEKTUP -->
+<div class="screen" id="s0">
+  <h1>💌 Zeynep’e</h1>
+  <p>
+    Bu sayfa sadece sana ait…<br>
+    Yılın en güzel zamanında,<br>
+    kalpten gelen birkaç kelimeyle 💖
+  </p>
+  <button class="green" onclick="start()">Devam Et</button>
+</div>
+
+<!-- YILBAŞI -->
+<div class="screen hidden" id="s1">
+  <h1>🎄 Yılbaşın Kutlu Olsun Zeynep 🎄</h1>
+  <p>
+    Yeni yıl sana huzur,<br>
+    mutluluk ve güzel anılar getirsin ✨
+  </p>
+  <button class="green" onclick="goAsk()">Devam</button>
+</div>
+
+<!-- TEKLİF -->
+<div class="screen hidden" id="s2">
+  <h1>Benimle çıkar mısın? 💍</h1>
+  <button class="green" style="margin-top:60px" onclick="yes()">Evet</button>
+  <button class="red" id="no">Hayır</button>
+</div>
+
+<!-- FİNAL -->
+<div class="screen hidden black" id="s3">
+  <div class="fade" style="font-size:1.6rem;margin-bottom:15px">
+    Seni çok seviyorum
+  </div>
+  <div class="fade" style="animation-delay:1.5s;font-size:1.3rem">
+    Enes Güneş<br>15.12.2025
+  </div>
+</div>
+
+<script>
+const music=document.getElementById("music");
+const s0=document.getElementById("s0");
+const s1=document.getElementById("s1");
+const s2=document.getElementById("s2");
+const s3=document.getElementById("s3");
+const noBtn=document.getElementById("no");
+let noCount=0;
+
+function start(){
+  music.play().catch(()=>{});
+  s0.classList.add("hidden");
+  s1.classList.remove("hidden");
+  hearts();
+}
+
+function goAsk(){
+  s1.classList.add("hidden");
+  s2.classList.remove("hidden");
+  moveNo();
+}
+
+function moveNo(){
+  noBtn.style.left=Math.random()*70+10+"%";
+  noBtn.style.top=Math.random()*70+15+"%";
+}
+
+noBtn.addEventListener("mouseenter",()=>{
+  noCount++;
+  moveNo();
+  if(noCount>=6){
+    endNo();
+  }
+});
+
+function yes(){
+  for(let i=0;i<120;i++){
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"%";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),3000);
+  }
+  s2.classList.add("hidden");
+  setTimeout(()=>{
+    s3.classList.remove("hidden");
+  },2000);
+}
+
+function endNo(){
+  document.body.innerHTML="";
+  document.body.style.background="black";
+  let t=document.createElement("div");
+  t.style.color="white";
+  t.style.fontSize="1.6rem";
+  t.className="fade";
+  t.innerText="Sen bilirsin…";
+  document.body.appendChild(t);
+}
+
+function hearts(){
+  setInterval(()=>{
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerText="💖";
+    h.style.left=Math.random()*100+"%";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+  },500);
+}
+</script>
+
+</body>
+</html>
